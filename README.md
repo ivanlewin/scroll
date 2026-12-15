@@ -17,10 +17,10 @@ Menu bar icon → **Settings…** turns each feature on or off. With the icon hi
 | Scroll is on (main switch) | Settings, menu bar | on |
 | Reverse vertical wheel scrolling | Settings, menu bar | on |
 | Reverse horizontal wheel scrolling | Settings | off |
-| Fixed scroll distance (no scroll acceleration), 1–10 lines a notch | Settings, menu bar | on, 3 lines |
-| Wheel detection: standard or alternate | Settings | standard |
+| Fixed scroll distance (no scroll acceleration), 1–10 lines a notch | Settings, menu bar | off, 3 lines |
+| Wheel detection: standard or alternate | Settings | alternate |
 | Turn off pointer acceleration | Settings | off |
-| Open at login | Settings | off |
+| Open at login | Settings | on |
 | Show menu bar icon | Settings | on |
 
 ## How it works

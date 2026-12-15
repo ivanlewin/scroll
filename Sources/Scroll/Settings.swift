@@ -16,9 +16,9 @@ struct ScrollOptions: Sendable {
     var isOn = true
     var reverseVertical = true
     var reverseHorizontal = false
-    var fixedDistance = true
+    var fixedDistance = false
     var lines: Int64 = 3
-    var detection = WheelDetection.standard
+    var detection = WheelDetection.alternate
 }
 
 /// All user settings, kept in UserDefaults.
@@ -49,9 +49,9 @@ final class Settings: ObservableObject {
             "isOn": true,
             "reverseVertical": true,
             "reverseHorizontal": false,
-            "fixedDistance": true,
+            "fixedDistance": false,
             "lines": 3,
-            "detection": WheelDetection.standard.rawValue,
+            "detection": WheelDetection.alternate.rawValue,
             "pointerAccelerationOff": false,
             "showMenuBarIcon": true,
         ])
@@ -60,7 +60,7 @@ final class Settings: ObservableObject {
         reverseHorizontal = defaults.bool(forKey: "reverseHorizontal")
         fixedDistance = defaults.bool(forKey: "fixedDistance")
         lines = min(max(defaults.integer(forKey: "lines"), Self.lineRange.lowerBound), Self.lineRange.upperBound)
-        detection = WheelDetection(rawValue: defaults.string(forKey: "detection") ?? "") ?? .standard
+        detection = WheelDetection(rawValue: defaults.string(forKey: "detection") ?? "") ?? .alternate
         pointerAccelerationOff = defaults.bool(forKey: "pointerAccelerationOff")
         showMenuBarIcon = defaults.bool(forKey: "showMenuBarIcon")
     }

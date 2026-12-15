@@ -1,5 +1,6 @@
 import AppKit
 import Combine
+import ServiceManagement
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let settings = Settings.shared
@@ -11,6 +12,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         settings.$showMenuBarIcon.sink { [unowned self] in setMenuBarIcon(visible: $0) }.store(in: &subscriptions)
         settings.$isOn.sink { [unowned self] in updateIcon(isOn: $0) }.store(in: &subscriptions)
         if settings.pointerAccelerationOff { PointerAcceleration.apply(off: true) }
+        // Open at login is on by default. Register once; after that, the setting is the user's.
+        if !UserDefaults.standard.bool(forKey: "didSetUpOpenAtLogin") {
+            UserDefaults.standard.set(true, forKey: "didSetUpOpenAtLogin")
+            try? SMAppService.mainApp.register()
+        }
 
         let prompt = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
         AXIsProcessTrustedWithOptions(prompt)

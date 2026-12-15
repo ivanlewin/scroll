@@ -48,7 +48,7 @@ struct SettingsView: View {
                     Text("Alternate").tag(WheelDetection.alternate)
                 }
             }
-            Text("Trackpad and Magic Mouse scrolling do not change: they keep the direction in System Settings. Try \"Alternate\" detection if Scroll changes your trackpad, or does not change your mouse (some mouse drivers cause this).")
+            Text("Trackpad and Magic Mouse scrolling do not change: they keep the direction in System Settings. If Scroll changes your trackpad, or does not change your mouse, try the other wheel detection method.")
                 .font(.callout).foregroundStyle(.secondary)
 
             Section("Pointer") {
